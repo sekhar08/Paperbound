@@ -118,6 +118,38 @@ O((cx-13,cy-36,cx+13,cy-14),outline='#e0bc7e',width=2);O((cx-6,cy-40,cx+6,cy-10)
 P([(cx,cy-38),(cx+5,cy-28),(cx,cy-19),(cx-5,cy-28)],'#a4eee1');L((cx,cy-36,cx,cy-21),'#e2fff1')
 for x,y in [(17,265),(623,268)]:pine(x,y,65)
 for x,y in [(35,301),(620,308),(14,307),(601,300)]:pine(x,y,r.randint(45,60))
+# Banners, tracery and stone inlay give the academy its own heraldry.
+for x,c in [(181,'#725269'),(235,'#4e6a72'),(464,'#725269'),(520,'#4e6a72')]:
+    L((x-6,105,x+7,105),'#b9a17f',2)
+    P([(x-4,106),(x+5,106),(x+5,122),(x,127),(x-4,122)],c)
+    L((x-3,107,x-3,121),'#a99a82')
+    P([(x,111),(x+3,115),(x,119),(x-2,115)],outline='#d3bc8b')
+for x in [304,325,342,363,382,397]:
+    P([(x,104),(x+2,102),(x+4,135),(x-1,135)],'#77758b')
+# A stained-glass rose above the entrance.
+O((338,72,359,93),'#353448');O((340,74,357,91),'#9294a9')
+for dx,dy,c in [(3,0,'#ac899f'),(-3,0,'#82a2a4'),(0,3,'#c49f83'),(0,-3,'#8294ad')]:
+    O((347+dx-3,81+dy-3,351+dx+2,85+dy+2),c)
+O((345,79,352,86),outline='#5c586e');O((340,74,357,91),outline='#b7b0ab')
+for x in [67,574]:
+    for y in [205,211,217,223,229,235,241,247,253,259]:
+        P([(x,y),(x+2,y+2),(x,y+4),(x-2,y+2)],'#747485')
+for rad in [53,57,70]:
+    d.arc((310-rad,225-rad*.46,310+rad,225+rad*.46),0,360,fill='#89828a')
+for x,y in [(235,225),(385,225),(310,263),(310,192)]:
+    P([(x,y-4),(x+5,y),(x,y+4),(x-5,y)],outline='#aa9789')
+for x0,y0,w,h in [(5,180,60,13),(566,180,69,13),(9,279,90,21),(536,278,94,21)]:
+    for _ in range(w//2):
+        x=x0+r.randrange(w);y=y0+r.randrange(h)
+        L((x,y,x+1,y-3),'#547462');d.point((x+1,y-3),r.choice(['#a799b6','#b98491','#c4bfa9','#947c9d']))
+# Low pools of lamplight tint the cobbles and windows without softening pixel edges.
+for lx,ly,rx,ry,amount in [(94,163,24,22,.18),(544,163,24,22,.18),(115,258,26,25,.18),(516,258,26,25,.18),(348,137,35,19,.13),(310,217,25,23,.17)]:
+    target=(130,209,195) if lx==310 else (246,184,107)
+    for yy in range(ly-ry,ly+ry):
+        for xx in range(lx-rx,lx+rx):
+            f=1-((xx-lx)/rx)**2-((yy-ly)/ry)**2
+            if f<=0:continue
+            before=im.getpixel((xx,yy));im.putpixel((xx,yy),tuple(int(v+(t-v)*amount*f*f) for v,t in zip(before,target)))
 im.save(OUT/'court.png')
 def shelf(x,y,w):
     B((x,y,x+w,y+55),'#302b3b')

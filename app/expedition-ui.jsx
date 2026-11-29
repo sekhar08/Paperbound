@@ -2,32 +2,12 @@
 import { useEffect, useId, useRef, useState } from "react";
 import {
   ArrowRight,
-  BookOpen,
-  Check,
-  ChevronRight,
-  ExternalLink,
   FileText,
   Link as LinkIcon,
   LoaderCircle,
-  MessageCircle,
-  ScrollText,
-  Sparkles,
   Upload,
   X,
 } from "lucide-react";
-import { stops } from "../lib/world";
-
-export function Portrait({ index = 0, className = "" }) {
-  const s = stops[index];
-  return (
-    <span
-      className={"portrait " + className}
-      style={{ "--portrait-color": s.color }}
-    >
-      <img src={"/art/" + s.art + ".png"} alt={s.guide} />
-    </span>
-  );
-}
 export function Modal({ title, onClose, children, wide = false }) {
   const ref = useRef(null),
     heading = useId();
@@ -125,10 +105,10 @@ export function ImportPaper({ onClose, onImport, hasNotes, aiAvailable }) {
     }
   }
   return (
-    <Modal title="New expedition" onClose={onClose}>
+    <Modal title="Summon a manuscript" onClose={onClose}>
       <p className="muted">
-        Bring a research paper to the Highlands. Its passages become the source
-        material for five reading quests.
+        Bring a paper to Moonveil. Its passages become lost folios, and its
+        complexity determines which scholars join the academy.
       </p>
       <div className="segmented">
         {[
@@ -193,7 +173,8 @@ export function ImportPaper({ onClose, onImport, hasNotes, aiAvailable }) {
         </fieldset>
         {hasNotes && (
           <p className="notice">
-            Starting a new expedition replaces this tab’s current journal.
+            A new manuscript replaces this tab’s current adventure and
+            inventory.
           </p>
         )}
         {error && (
@@ -205,186 +186,15 @@ export function ImportPaper({ onClose, onImport, hasNotes, aiAvailable }) {
           {busy ? (
             <>
               <LoaderCircle size={16} className="spin" />
-              Preparing your trail…
+              Calling the scholars…
             </>
           ) : (
             <>
-              Create expedition <ArrowRight size={16} />
+              Begin adventure <ArrowRight size={16} />
             </>
           )}
         </button>
       </form>
-    </Modal>
-  );
-}
-
-export function Lesson({ index, paper, cleared, oldNote, onPass, onClose }) {
-  const stop = stops[index],
-    c = paper.chapters[index];
-  const [phase, setPhase] = useState(0),
-    [choice, setChoice] = useState(null),
-    [graded, setGraded] = useState(false),
-    [note, setNote] = useState(oldNote || ""),
-    [help, setHelp] = useState(false);
-  const correct = choice === c.answer;
-  const source = (
-    <section className="excerpt">
-      <div className="eyebrow">
-        <BookOpen size={14} /> {c.label}
-      </div>
-      <p>{c.passage}</p>
-      {c.url && (
-        <a href={c.url} target="_blank" rel="noreferrer">
-          Read in paper <ExternalLink size={13} />
-        </a>
-      )}
-    </section>
-  );
-  return (
-    <Modal wide title={stop.area} onClose={onClose}>
-      <div className="lesson-steps">
-        {["Read", "Challenge", "Reflect"].map((s, i) => (
-          <span
-            className={i === phase ? "here" : i < phase ? "done" : ""}
-            key={s}
-          >
-            {i < phase ? <Check size={12} /> : i + 1} {s}
-          </span>
-        ))}
-      </div>
-      <div className="eyebrow green">
-        LEVEL 0{index + 1} <span> / </span> {stop.skill}
-      </div>
-      <h3 className="lesson-title">{stop.title}</h3>
-      {phase === 0 ? (
-        <>
-          <div className="dialogue">
-            <Portrait index={index} />
-            <div>
-              <b>{stop.guide}</b>
-              <p>{c.talk}</p>
-            </div>
-          </div>
-          {source}
-          <button className="primary full" onClick={() => setPhase(1)}>
-            Take the challenge <ArrowRight size={16} />
-          </button>
-        </>
-      ) : phase === 1 ? (
-        <>
-          <h4>{c.question}</h4>
-          <div className="options">
-            {c.options.map((o, i) => (
-              <button
-                key={i}
-                aria-pressed={choice === i}
-                disabled={graded && correct}
-                onClick={() => {
-                  setChoice(i);
-                  setGraded(false);
-                }}
-                className={choice === i ? "chosen" : ""}
-              >
-                <span>{String.fromCharCode(65 + i)}</span>
-                {o}
-              </button>
-            ))}
-          </div>
-          <button className="link-btn" onClick={() => setHelp(!help)}>
-            <MessageCircle size={15} />
-            {help ? "Hide guide" : "Ask " + stop.guide + " for a hint"}
-          </button>
-          {help && (
-            <div className="guide-help">
-              <p>{c.hint}</p>
-              {source}
-            </div>
-          )}
-          {graded && (
-            <p className={correct ? "success" : "error"} role="status">
-              {correct
-                ? "That’s right. Capture what you learned in your journal."
-                : c.hint + " Try another answer."}
-            </p>
-          )}
-          <button
-            className="primary full"
-            disabled={choice === null}
-            onClick={() => {
-              if (graded && correct) setPhase(2);
-              else setGraded(true);
-            }}
-          >
-            {graded && correct ? "Write field note" : "Check answer"}{" "}
-            <ArrowRight size={16} />
-          </button>
-        </>
-      ) : (
-        <>
-          <label className="field">
-            {stop.note}
-            <textarea
-              placeholder="In my own words…"
-              rows={4}
-              value={note}
-              maxLength={1400}
-              onChange={(e) => setNote(e.target.value)}
-            />
-          </label>
-          <details>
-            <summary>Revisit the source</summary>
-            {source}
-          </details>
-          <button
-            className="primary full"
-            disabled={!note.trim()}
-            onClick={() => onPass(note.trim())}
-          >
-            <ScrollText size={16} />
-            {cleared ? "Update field note" : "Complete level · +100 XP"}
-          </button>
-        </>
-      )}
-    </Modal>
-  );
-}
-export function GuideTalk({ index, paper, onClose, onPlay, available }) {
-  const [topic, setTopic] = useState(0);
-  const s = stops[index],
-    c = paper.chapters[index];
-  return (
-    <Modal title={"Meet " + s.guide} onClose={onClose}>
-      <div className="guide-profile">
-        <Portrait index={index} />
-        <div>
-          <div className="eyebrow">{s.role}</div>
-          <h3>{s.guide}</h3>
-          <small>{s.area}</small>
-        </div>
-      </div>
-      <div className="segmented">
-        {["My role", "The paper", "A hint"].map((q, i) => (
-          <button
-            aria-pressed={topic === i}
-            onClick={() => setTopic(i)}
-            key={q}
-          >
-            {q}
-          </button>
-        ))}
-      </div>
-      <p className="speech">{[s.cue, c.talk, c.hint][topic]}</p>
-      {topic === 1 && (
-        <p className="source-ref">
-          <BookOpen size={14} />
-          {c.label}
-        </p>
-      )}
-      {available && (
-        <button className="primary full" onClick={onPlay}>
-          Visit {s.area} <ChevronRight size={15} />
-        </button>
-      )}
     </Modal>
   );
 }

@@ -3,10 +3,10 @@ import "@fontsource-variable/newsreader";
 import "@fontsource/press-start-2p/latin-400.css";
 import "./style.css";
 export const metadata = {
-  title: "Paperbound — Research adventures",
+  title: "Paperbound · Moonveil Academy",
   description:
-    "Explore a research paper in five quests with guides, source passages and a field journal.",
-  icons: { icon: "/art/rowan.png" },
+    "Explore an enchanted academy and restore a lost research manuscript in a classic pixel RPG.",
+  icons: { icon: "/academy/apprentice-front.png" },
 };
 export default function Layout({ children }) {
   return (
