@@ -1,0 +1,1 @@
+git@github.com:sekhar08/Paperbound.git this is the ssh for the github repo add it here and push it to the repo, make a START.md file as well so that i can look at it to start the app up. and also add Entire logs as well so that i can look at the session logs.
