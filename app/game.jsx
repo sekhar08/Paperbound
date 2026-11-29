@@ -250,6 +250,18 @@ export default function Game({ aiAvailable }) {
                     <small>N</small>
                     <Compass size={26} strokeWidth={1.4} />
                   </div>
+                  {stops.map((stop, i) => (
+                    <button
+                      key={stop.art}
+                      className={"resident" + (i === current ? " guiding" : "")}
+                      style={{ left: stop.x + 4 + "%", top: stop.y + 2 + "%" }}
+                      aria-label={"Speak with " + stop.guide + " at " + stop.area}
+                      onClick={() => open("guide", i)}
+                    >
+                      <span className="bubble" aria-hidden="true">···</span>
+                      <img src={"/art/" + stop.art + ".png"} alt="" />
+                    </button>
+                  ))}
                   {stops.map((s, i) => (
                     <button
                       key={s.area}
