@@ -1,5 +1,4 @@
 export default {
-  serverExternalPackages:["pdfjs-dist"],
-  devIndicators:false
+  serverExternalPackages: ["pdfjs-dist"],
+  devIndicators: false,
 };
-
