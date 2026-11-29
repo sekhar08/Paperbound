@@ -1,0 +1,1 @@
+make meaningful commits and make sure that the entire app is not built at just one commit alright?
