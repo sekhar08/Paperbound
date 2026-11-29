@@ -225,7 +225,7 @@ export default function AcademyGame({ aiAvailable }) {
       const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
       if (keyboard[k]) {
         e.preventDefault();
-        if (performance.now() - lastMove.current > 95) {
+        if (!e.repeat || performance.now() - lastMove.current > 95) {
           lastMove.current = performance.now();
           move(keyboard[k]);
         }
@@ -469,7 +469,7 @@ export default function AcademyGame({ aiAvailable }) {
                       : quest[1])}
               </p>
               {speech?.chapter != null && (
-                <Source chapter={g.paper.chapters[speech.chapter]} />
+                <Source key={speech.title} chapter={g.paper.chapters[speech.chapter]} revealed={!speech.speaker} />
               )}
               <div className="chat-actions">
                 {speech ? (

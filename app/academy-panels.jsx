@@ -13,9 +13,9 @@ import {
 } from "lucide-react";
 import { pages, folk, scholars } from "../lib/academy";
 import { Modal } from "./expedition-ui";
-export function Source({ chapter }) {
+export function Source({ chapter, revealed = false }) {
   return (
-    <details className="source">
+    <details className="source" open={revealed || undefined}>
       <summary>
         <BookOpen size={15} /> {chapter.label}
       </summary>

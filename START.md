@@ -15,11 +15,13 @@ npm run dev
 
 If you already have this repository, run the last two commands from its root. Open [localhost:3000](http://localhost:3000), or use the local URL printed by Next.js if that port is occupied. Stop the server with `Ctrl+C`. On subsequent runs, use `npm run dev`. Run `npm ci` again when the lockfile changes.
 
-## Play your first level
+## Enter Moonveil Academy
 
-Select **Enter level** on the expedition map to try *Attention Is All You Need*. Read Rowan’s passage, answer the challenge, and write a field note to unlock the next location. Your notes appear in **Field journal** and survive a refresh in the same tab.
+Walk with the **arrow keys** or **WASD**. Approach Professor Elowen and press **E** to speak. On a phone, tap the professor to walk to her or use the directional pad. Accept her lantern and use it at the moonwell to recover the first manuscript leaf. The gold exclamation mark follows the current quest.
 
-To use your own paper, choose **New expedition** and paste a public full-text link or upload a searchable PDF of up to 4 MB. For optional AI explanations, see [How the guides work](README.md#how-the-guides-work).
+Read your collected passages with **J** (Journal) and inspect your equipment with **I** (Satchel). At the archive, find Bram and use his bench to repair the lens that opens the observatory. Optional scholars can give you companion stars. Refreshing the same tab restores your position and possessions.
+
+Choose **Import paper** to summon a different manuscript from a public full-text link or a searchable PDF up to 4 MB. The academy recruits up to three additional scholars according to the paper’s reading load and concepts.
 
 ## Read the development session
 
@@ -31,3 +33,5 @@ entire checkpoint list --session 01a22624-377c-7071-9fcb-b633e5a7d197
 ```
 
 Copy a checkpoint ID from the list, then run `entire checkpoint explain CHECKPOINT_ID --full` with that ID to read the conversation in your terminal.
+
+Each Moonveil development commit has an Entire checkpoint trailer. Run `git log --format="%h %s%n%(trailers:key=Entire-Checkpoint)"` and use the printed checkpoint ID with `entire checkpoint explain CHECKPOINT_ID --full`.

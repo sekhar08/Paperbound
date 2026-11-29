@@ -16,6 +16,10 @@ Thanks for your interest in contributing. This project is new, so the contributi
 4. Run the checks relevant to your change. If a check cannot be run, say why in the pull request.
 5. Review your diff for unrelated edits, debugging output, and accidental secrets.
 
+## Record agent-assisted commits
+
+Link each commit made during a Codex development session to an Entire checkpoint. After committing, check the commit message with `git show -s --format=%B HEAD`. If the hooks did not add an `Entire-Checkpoint` trailer, use `entire session attach SESSION_ID --agent codex --commit HEAD` with the active Codex session ID. Review Entire’s proposed change before applying it. For unpublished commits, attaching a session changes the local commit hash. Use `entire checkpoint explain --commit HEAD --short` to check the link.
+
 ## Pull requests
 
 Open a pull request with:
