@@ -4,6 +4,8 @@ Paperbound turns a research paper into a five-level reading game. Explore the il
 
 ## Run locally
 
+For setup from a fresh clone, a first-level walkthrough, and the development session logs, see [START.md](START.md).
+
 Use Node.js 24 and npm.
 
 ```sh
